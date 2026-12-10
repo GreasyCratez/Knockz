@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "knockz",
+  "kind": "effect",
+  "style": "dynamics",
+  "family": "Dynamics",
+  "tags": [
+    "transient-shaper",
+    "drums",
+    "punch",
+    "percussion",
+    "envelope",
+    "parallel",
+    "hip-hop",
+    "circuit-bent"
+  ],
+  "clap": [
+    "audio-effect",
+    "transient-shaper",
+    "stereo"
+  ],
+  "vst3": "Fx|Dynamics"
+}

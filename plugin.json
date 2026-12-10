@@ -1,0 +1,46 @@
+{
+  "name": "Knockz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Knkz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "KNOCKZ",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Attack"
+    },
+    {
+      "parameter": 2,
+      "label": "Sustain"
+    },
+    {
+      "parameter": 6,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 8,
+      "label": "Focus"
+    },
+    {
+      "parameter": 7,
+      "label": "Speed"
+    },
+    {
+      "parameter": 9,
+      "label": "Limit"
+    }
+  ],
+  "file32": "VST/knockz-arm32.so",
+  "file64": "VST/knockz-arm64.so",
+  "description": "A level-independent transient shaper: ATTACK (+-15 dB) and SUSTAIN (+-24 dB) worked from the difference of two pairs of envelope followers, so there is no threshold and quiet hits are shaped like loud ones. ON, LINK, OUTPUT GAIN and POWER, plus a parallel MIX, SPEED, a detector FOCUS and a soft-clip LIMIT, and a BENT page of circuit bends.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}
