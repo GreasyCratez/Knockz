@@ -74,7 +74,7 @@ Level check (`briefs/level_check.exe`, the house rule): defaults +0.0 dB; progra
 | blue ON key, amber LINK key | the same, legend beside each key |
 | OUTPUT GAIN: the biggest knob, arched name | the same, 1.2 x the ATTACK knob (the photo's is about 1.35 x; ours is limited by the screen height) |
 | the model name arched along the bottom | "KNOCKZ" |
-| the maker's logo plate | a plate with the GreasyCratez crate and "gc" |
+| the maker's logo plate | a plate with the GreasyCratez crate over GREASYCRATEZ |
 | product name in the middle of the power panel | "Knockz" / "Transient Shaper" / GREASYCRATEZ |
 | blue POWER button | the same; the one spin is faint record grooves around it (the power panel as a record's dead wax) |
 | "MADE IN GERMANY" arched at the bottom | "MADE FOR MPC" |

@@ -518,14 +518,15 @@ def draw_power_panel(im):
     d.line([(px0 + 6, py0 + 1), (px0 + pw_ - 7, py0 + 1)], fill=(255, 255, 255, 50), width=1)
     big = Image.new("RGBA", (pw_ * 4, ph_ * 4), (0, 0, 0, 0))
     bd = ImageDraw.Draw(big)
-    crate_icon(bd, 14 * 4, 22 * 4, 3.0, PRINT)
-    tracked(bd, (pw_ * 4 * 0.67, ph_ * 4 * 0.47), "gc", font(FONT_SEMI, 190), rgba(PRINT), track=2, anchor="mm")
+    # our mark: the crate over GREASYCRATEZ
+    cs = 3.1
+    crate_icon(bd, pw_ * 2 - 17 * cs, 12 * cs + 22, cs, PRINT)
+    tracked(bd, (pw_ * 2, ph_ * 4 * 0.77), "GREASYCRATEZ", font(FONT_SEMI, 60), rgba(PRINT), track=7, anchor="mm")
     comp(im, downsample(big, pw_, ph_), (px0, py0))
     # the product name, where the maker's two lines sit
     name_col = (222, 224, 228)
-    tracked(d, (PX, 236), "Knockz", font(FONT_SEMI, 38), rgba(name_col), track=1.0)
-    tracked(d, (PX, 272), "Transient Shaper", font(FONT_SEMI, 21), rgba(name_col), track=0.8)
-    tracked(d, (PX, 298), "GREASYCRATEZ", font(FONT_SEMI, 15), rgba(PRINT_SOFT), track=3.0)
+    tracked(d, (PX, 242), "Knockz", font(FONT_SEMI, 38), rgba(name_col), track=1.0)
+    tracked(d, (PX, 280), "Transient Shaper", font(FONT_SEMI, 21), rgba(name_col), track=0.8)
     # the spin: a record pressed into the black, the POWER button its spindle
     rec = Image.new("RGBA", (W * 2, HT * 2), (0, 0, 0, 0))
     rd = ImageDraw.Draw(rec)
@@ -684,7 +685,7 @@ def draw_outboard(im):
     # limit key caption and our signature
     tracked(d, (CX_D, LIMIT_CY + KEY // 2 + 16), "SOFT CLIP AT -3 dB", font(FONT_MED, 15), rgba(BONE_SOFT), track=1.0)
     crate_icon(d, 1080, 544, 1.5, BONE_SOFT, 220)
-    tracked(d, (1140, 568), "GreasyCratez", font(FONT_SEMI, 19), rgba(BONE), track=1.2, anchor="lm")
+    tracked(d, (1138, 568), "GREASYCRATEZ", font(FONT_SEMI, 15), rgba(BONE), track=1.4, anchor="lm")
     tracked(d, (SCOPE_X - 4, 574), "CRATE-DUG FILTH", font(FONT_SEMI, 15), rgba(BONE_SOFT), track=2.0, anchor="lm")
 
 
