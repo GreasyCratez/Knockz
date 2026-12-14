@@ -9,7 +9,7 @@ DET scope and a BENT page of circuit bends.
 
 ![Knockz, FRONT page](docs/skin-preview/Knockz%20-%20FRONT%20(clean).png)
 
-- uid `Knkz`, version 0.1.2, effect (stereo in / stereo out, no MIDI), BENT rev GC-64 (bottle-green board, a door knocker
+- uid `Knkz`, version 0.1.3, effect (stereo in / stereo out, no MIDI), BENT rev GC-64 (bottle-green board, a door knocker
   in the copper).
 - Needs MPC OS 3.10.1 or later, with Preferences > Enhancements (Beta) > External Plugin Support on. On the MPC Sample it
   runs as Knob FX (see below).
@@ -131,5 +131,6 @@ All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Changes
 
+* **0.1.3** (2026-12-14): the Greasy.wtf mark replaces the crate icon on the panel. Skin only; sound and parameters unchanged.
 * **0.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-10): first public release.
