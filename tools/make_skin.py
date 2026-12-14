@@ -38,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.environ.get("MPC_SDK") or os.path.join(HERE, "..", "..", ".."), "tools"))
 from gen_ui import (Obj, obj, dump_json, entry, component_definition, action, knob_filmstrip_data,  # noqa: E402
                     button_data, knob_overlay_data, menu_overlay_data, overlay_component)
+import gc_mark  # noqa: E402  the Greasy.wtf mark
 import bent_board  # noqa: E402  the BENT page, shared look across the GreasyCratez family
 import bent_spec   # noqa: E402
 
@@ -491,19 +492,6 @@ def draw_control_panel(im):
         draw_slot(im, CX, spec["slot_y"], spec["slot_w"])
 
 
-def crate_icon(d, x, y, s, col, a=255):
-    """Our record crate: a slatted box with three record edges standing in it."""
-    c = rgba(col, a)
-    w, h = 34 * s, 22 * s
-    for k in range(3):
-        rx = x + (6 + k * 9) * s
-        d.ellipse([rx, y - 10 * s, rx + 14 * s, y + 4 * s], outline=c, width=max(1, int(1.6 * s)))
-    d.rectangle([x, y, x + w, y + h], outline=c, width=max(1, int(2 * s)))
-    for k in (1, 2):
-        d.line([(x, y + h * k / 3), (x + w, y + h * k / 3)], fill=c, width=max(1, int(1.4 * s)))
-    d.rectangle([x + w * 0.36, y + h * 0.40, x + w * 0.64, y + h * 0.58], fill=c)
-
-
 def draw_power_panel(im):
     draw_module(im, PWR_X, 5)
     d = ImageDraw.Draw(im, "RGBA")
@@ -516,11 +504,9 @@ def draw_power_panel(im):
     im.paste(plate, (px0, py0), downsample(pm, pw_, ph_))
     d.rounded_rectangle([px0, py0, px0 + pw_ - 1, py0 + ph_ - 1], radius=6, outline=(84, 86, 92, 255), width=1)
     d.line([(px0 + 6, py0 + 1), (px0 + pw_ - 7, py0 + 1)], fill=(255, 255, 255, 50), width=1)
-    big = Image.new("RGBA", (pw_ * 4, ph_ * 4), (0, 0, 0, 0))
-    bd = ImageDraw.Draw(big)
-    crate_icon(bd, 14 * 4, 22 * 4, 3.0, PRINT)
-    tracked(bd, (pw_ * 4 * 0.67, ph_ * 4 * 0.47), "gc", font(FONT_SEMI, 190), rgba(PRINT), track=2, anchor="mm")
-    comp(im, downsample(big, pw_, ph_), (px0, py0))
+    mark_w = 104                                       # the Greasy.wtf mark, flat in print colour (family logo, 2026-12-12)
+    mark_h = int(round(mark_w / gc_mark.ASPECT))
+    gc_mark.stamp(im, px0 + (pw_ - mark_w) // 2, py0 + (ph_ - mark_h) // 2, mark_w, PRINT)
     # the product name, where the maker's two lines sit
     name_col = (222, 224, 228)
     tracked(d, (PX, 236), "Knockz", font(FONT_SEMI, 38), rgba(name_col), track=1.0)
@@ -683,8 +669,7 @@ def draw_outboard(im):
         d.text((SCOPE_X - 4, 400 + k * 25), t, font=body_f, fill=rgba(BONE_SOFT))
     # limit key caption and our signature
     tracked(d, (CX_D, LIMIT_CY + KEY // 2 + 16), "SOFT CLIP AT -3 dB", font(FONT_MED, 15), rgba(BONE_SOFT), track=1.0)
-    crate_icon(d, 1080, 544, 1.5, BONE_SOFT, 220)
-    tracked(d, (1140, 568), "GreasyCratez", font(FONT_SEMI, 19), rgba(BONE), track=1.2, anchor="lm")
+    gc_mark.stamp(im, 1080, 548, 124, BONE)           # the Greasy.wtf mark replaces the crate icon + signature
     tracked(d, (SCOPE_X - 4, 574), "CRATE-DUG FILTH", font(FONT_SEMI, 15), rgba(BONE_SOFT), track=2.0, anchor="lm")
 
 
